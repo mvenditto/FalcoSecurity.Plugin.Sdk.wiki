@@ -32,3 +32,6 @@ Falco.Plugin.Sdk.DummyPlugin/bin/Release/net6.0/linux-x64/
 └── plugin_native.so # the native entry-point called by Falco plugin framework
 ```
 NOTE: if the plugin does not use the JSON schema configuration facility, the Newtonsoft.* assemblies can be cut off.
+
+## Build pipeline
+<img src="https://github.com/mvenditto/Falco.Plugin.Sdk/blob/master/docs/build_pipeline.png" width="500"/>
