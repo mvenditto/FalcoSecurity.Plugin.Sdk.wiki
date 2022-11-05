@@ -15,13 +15,12 @@ Falco.Plugin.Sdk.DummyPlugin/
 └── Plugin.cs
 ```
 
-## `Plugin.cs`
-### usings
+## Usings
 ```cs
 using Falco.Plugin.Sdk.Fields; // field extraction capability related types
 using Falco.Plugin.Sdk.Events; // event sourcing capability related types
 ```
-### Plugin "manifest" 
+## Plugin "manifest" 
 The core element of a plugin library is a class (`Plugin` in this sample) that:
   - is tagged with the `FalcoPlugin` attribute
   - implements the `IPlugin` interface (directly or extending `PluginBase` or `PluginBase<T>`)
@@ -39,7 +38,7 @@ public class Plugin : PluginBase, IEventSource, IFieldExtractor
   /* ... */
 }
 ```
-### PluginBase "overrides"
+## PluginBase "overrides"
 The full `Plugin` class implementation is:
 ```cs
 public class Plugin : PluginBase, IEventSource, IFieldExtractor
@@ -88,3 +87,52 @@ More in detail:
   - `OpenParameters` if present, define the `OpenParam`s accepted by the `Open` function of the plugin
   - `Fields` as the name suggests, exposes the fields extracted by the plugin
      - in this example we define only the `dummy.counter` field of `uint64` type.
+
+## The Event Source capability (`IEventSource`)
+defines the methods that needs to be implemented to expose the event sourcing (aka events generation) functionality.
+We already discussed `EventSourceName` and `OpenParams`, now let's talk about the `Open` and `Close` methods:
+  - `Open(IList<OpenParam>?)` is called by the Falco plugin framework when it wants to open a new event source,
+    the plugin must return an IEventSourceInstance ready to produce events. in this example a `CounterInstance` is returned.
+    We will look into `CounterInstance` later on.
+  ```cs
+  public IEventSourceInstance Open(IList<OpenParam>? openParams)
+  {
+     return new CounterInstance();
+  }
+  ```
+  - on the other side, `Close(IEventSourceInstance)` is called when a previously created event source instance must be closed.
+    if no specific logics is required, disposing the event source should be enough.
+  ```cs
+  public void Close(IEventSourceInstance instance)
+  {
+     instance.Dispose();
+  }
+  ```
+### CounterInstance
+```cs
+public class CounterInstance : PullEventSourceInstance
+{
+   public int Counter { get; set; }
+
+	public CounterInstance() : base(batchSize: 10, eventSize: 8)
+	{
+		Counter = 1;
+	}
+
+	protected override void PullEvent(EventSourceInstanceContext ctx, IEventWriter evt)
+	{
+		var unixNano = (ulong)DateTimeOffset.Now.ToUnixTimeSeconds() * 1000000000;
+
+		evt.Write(BitConverter.GetBytes(Counter));
+
+		evt.SetTimestamp(unixNano);
+
+		if (Counter >= 50)
+		{
+			ctx.IsEof = true;
+		}
+
+		Counter += 1;
+	}
+}
+```
