@@ -1,0 +1,3 @@
+  - [https://github.com/falcosecurity/plugin-sdk-go](https://github.com/falcosecurity/plugin-sdk-go)
+  - [Plugins Docs](https://github.com/falcosecurity/falco-website/tree/master/content/en/docs/plugins)
+  - [Plugins API Reference](https://github.com/falcosecurity/falco-website/blob/master/content/en/docs/plugins/plugin-api-reference.md)
