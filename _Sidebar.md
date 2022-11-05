@@ -3,3 +3,4 @@
      - [Creting a Falco plugin project](https://github.com/mvenditto/Falco.Plugin.Sdk/wiki/Getting-Started#creating-a-new-falco-plugin-project)
   - ℹ️ Examples
      - [Dummy counter plugin](https://github.com/mvenditto/Falco.Plugin.Sdk/wiki/Dummy-counter-plugin)
+  - [Useful resources](https://github.com/mvenditto/Falco.Plugin.Sdk/Useful-resources)
