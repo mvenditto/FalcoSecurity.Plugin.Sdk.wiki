@@ -1,3 +1,3 @@
   - [Home](https://github.com/mvenditto/Falco.Plugin.Sdk/wiki)
   - Examples
-     - [Dummy counter plugin]()
+     - [Dummy counter plugin](https://github.com/mvenditto/Falco.Plugin.Sdk/wiki/Dummy-counter-plugin)
