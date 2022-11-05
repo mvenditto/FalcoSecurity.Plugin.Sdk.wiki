@@ -18,7 +18,7 @@ public static IntPtr GetPluginName()
 ```
 ## Falco.Sdk.Plugin.Generators
 ### `plugin_api.h` exports
-The `Falco.Sdk.Plugin.Generators` package is a source generator itself that automatically generates the exports needed by DNNE to produce a native library. In our case it will produce a `{YourPlugin}_NativeExports.g.cs` that will define exports for the Falco's `plugin_api.h` symbols (automatically calling into `YourPlugin.cs`)
+The `Falco.Sdk.Plugin.Generators` package is a source generator itself that automatically generates the exports needed by DNNE to produce a native library. In our case it will produce a `{YourPlugin}_NativeExports.g.cs` that will define exports for the Falco's `plugin_api.h` symbols (automatically calling into `YourPlugin.cs`). The generator takes care of optional and required exports. For example it will define exports based on which interfaces (thus capabilities) the plugin class implements (namely IEventSource and IFieldExtractor).
 ### native library
 Building a plugin project will produce few files, the one that needs to deployed are for example:
 ```
