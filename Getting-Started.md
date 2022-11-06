@@ -5,15 +5,25 @@ To build and test your .NET Falco plugins you'll need a Linux host
   - Falco (see how to [Install](https://falco.org/docs/getting-started/installation/))
   - NET 6+ SDK (and runtime) to build and host the plugin itself
 
-## Create a new Project
-> ℹ️ soon the packages will be available on **NuGet**
+## Create a new project
+  1. install the `falcoplugin` [template](https://www.nuget.org/packages/Falco.Plugin.Sdk.Template/1.0.0)
+  2. create a new project `dotnet new falcoplugin`
+
+## Create a new Project manually
 
   1. Clone this repo
   2. Create a new NET 6 **Library** project
   3. Add [DNNE](https://www.nuget.org/packages/DNNE) NuGet package
-  4. Add Project references to:
+  4. Add Project references to if you cloned the repo:
      - Falco.Plugin.Sdk
      - Falco.Plugin.Sdk.Generators
+
+     OR
+
+     add the NuGet packages:
+     - Falco.Plugin.Sdk.Generators
+     - Falco.Plugin.Sdk
+   
 ## Update the **.csproj** 
 #### Add DNNE configuration:
 ```xml
