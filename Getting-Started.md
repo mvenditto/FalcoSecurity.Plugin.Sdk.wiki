@@ -7,7 +7,7 @@ To build and test your .NET Falco plugins you'll need a Linux host
 
 ## Create a new project
   1. install the `falcoplugin` [template](https://www.nuget.org/packages/Falco.Plugin.Sdk.Template/1.0.0)
-  2. create a new project `dotnet new falcoplugin`
+  2. create a new project `dotnet new falcoplugin` (see [The falcoplugin template](#The-falcoplugin-template))
 
 ## Create a new Project manually
 
@@ -63,5 +63,19 @@ To build and test your .NET Falco plugins you'll need a Linux host
   </ItemGroup>
 </Project>
 ```
+## The `falcoplugin` template
+The `Falco.Plugin.Sdk.Template` contains a project template to scaffold an empty plugin project.
+You can check with `dotnet new falcoplugin --help` or reference [template.json](https://github.com/mvenditto/Falco.Plugin.Sdk/blob/master/Falco.Plugin.Sdk.Template/working/templates/content/.template.config/template.json) / [dotnetcli.host.json](https://github.com/mvenditto/Falco.Plugin.Sdk/blob/master/Falco.Plugin.Sdk.Template/working/templates/content/.template.config/dotnetcli.host.json) to see the available parameters and relative aliases
+### Capabilities
+There are two parameters `--event-sourcing-capability` and `--field-extraction-capability` than can be used to toggle conditional code
+for the respective capabilities.
+### Visual Studio
+If you create the project through Visual Studio, after selecting the "Falco Plugin: Empty" template,
+you will be prompted for a set of parameters to customize the scaffold:
+
+<br>
+
+<img src="https://github.com/mvenditto/Falco.Plugin.Sdk/blob/master/docs/vs_template.png" width="700"/>
+
 ## Implement the plugin
 see the [Dummy Plugin](https://github.com/mvenditto/Falco.Plugin.Sdk/wiki/Dummy-counter-plugin) example for a detailed walktrough.
